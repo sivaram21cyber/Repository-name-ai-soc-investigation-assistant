@@ -1,0 +1,92 @@
+[
+  {
+    "rule_name": "Suspicious PowerShell Execution",
+    "logic": "Process Name = 'powershell.exe' AND (CommandLine CONTAINS '-enc' OR CommandLine CONTAINS '-e ' OR CommandLine CONTAINS 'bypass' OR CommandLine CONTAINS 'hidden')",
+    "description": "Detects PowerShell execution with encoded commands or execution policy bypass, commonly used by attackers",
+    "investigation_focus": "Examine the decoded command, parent process, and user context. Check for download cradles or malicious payloads.",
+    "severity": "high",
+    "mitre_techniques": ["T1059.001"],
+    "keywords": ["powershell", "encoded", "bypass", "hidden", "script"]
+  },
+  {
+    "rule_name": "Multiple Failed Login Attempts",
+    "logic": "EventID = 4625 AND COUNT(TargetUserName) > 5 WITHIN 5 minutes FROM same SourceIP",
+    "description": "Detects brute force attacks based on multiple failed authentication attempts",
+    "investigation_focus": "Identify if any attempts succeeded, check source IP reputation, and verify if user accounts were locked out.",
+    "severity": "medium",
+    "mitre_techniques": ["T1110"],
+    "keywords": ["failed login", "brute force", "authentication failure", "4625"]
+  },
+  {
+    "rule_name": "LSASS Memory Access",
+    "logic": "Process accessing LSASS.exe memory NOT IN (legitimate_security_tools)",
+    "description": "Detects potential credential dumping via LSASS memory access",
+    "investigation_focus": "Identify the process accessing LSASS, check for mimikatz or similar tools, verify if credentials were dumped.",
+    "severity": "critical",
+    "mitre_techniques": ["T1003.001"],
+    "keywords": ["lsass", "credential", "mimikatz", "memory access", "dump"]
+  },
+  {
+    "rule_name": "Suspicious Scheduled Task Creation",
+    "logic": "EventID = 4698 OR Process = 'schtasks.exe' AND Action = 'Create'",
+    "description": "Detects creation of scheduled tasks which may indicate persistence mechanisms",
+    "investigation_focus": "Review the task action, schedule, and creating user. Check if task executes suspicious commands or scripts.",
+    "severity": "medium",
+    "mitre_techniques": ["T1053.005"],
+    "keywords": ["scheduled task", "schtasks", "persistence", "4698"]
+  },
+  {
+    "rule_name": "PsExec Remote Execution",
+    "logic": "Process Name = 'psexec.exe' OR Service Name CONTAINS 'PSEXE' OR Named Pipe = '\\\\*\\pipe\\psexecsvc'",
+    "description": "Detects use of PsExec for remote command execution",
+    "investigation_focus": "Verify if PsExec use is authorized, check source and destination systems, review commands executed.",
+    "severity": "high",
+    "mitre_techniques": ["T1021.002", "T1569.002"],
+    "keywords": ["psexec", "remote execution", "lateral movement"]
+  },
+  {
+    "rule_name": "Phishing Email Detected",
+    "logic": "Email Gateway Alert = 'Phishing' OR Subject CONTAINS suspicious patterns OR Sender spoofed",
+    "description": "Detects inbound phishing emails based on content analysis and sender verification",
+    "investigation_focus": "Analyze email headers, extract and sandbox any links/attachments, check if user interacted with the email.",
+    "severity": "high",
+    "mitre_techniques": ["T1566"],
+    "keywords": ["phishing", "email", "suspicious", "spoofed", "malicious link"]
+  },
+  {
+    "rule_name": "Large Data Transfer to External",
+    "logic": "Bytes Sent > 100MB AND Destination NOT IN internal_networks AND Duration < 1 hour",
+    "description": "Detects potential data exfiltration based on large outbound data transfers",
+    "investigation_focus": "Identify the data being transferred, verify if transfer is business-justified, check destination reputation.",
+    "severity": "high",
+    "mitre_techniques": ["T1041", "T1048"],
+    "keywords": ["exfiltration", "data transfer", "upload", "large transfer"]
+  },
+  {
+    "rule_name": "C2 Beaconing Detected",
+    "logic": "Network connections with regular interval (jitter < 10%) TO external IP/domain over extended period",
+    "description": "Detects command and control beaconing based on periodic communication patterns",
+    "investigation_focus": "Analyze destination infrastructure, identify the process making connections, check for malware indicators.",
+    "severity": "critical",
+    "mitre_techniques": ["T1071", "T1573"],
+    "keywords": ["beacon", "c2", "command and control", "callback", "periodic"]
+  },
+  {
+    "rule_name": "Ransomware File Activity",
+    "logic": "High volume of file modifications AND (File extensions changed to known ransomware extensions OR Ransom note files created)",
+    "description": "Detects ransomware activity based on mass file encryption patterns",
+    "investigation_focus": "Immediately isolate the system, identify ransomware variant, determine encryption scope and affected files.",
+    "severity": "critical",
+    "mitre_techniques": ["T1486"],
+    "keywords": ["ransomware", "encrypt", "file modification", "ransom"]
+  },
+  {
+    "rule_name": "Suspicious DNS Query",
+    "logic": "DNS Query length > 50 chars OR Query to known DGA domains OR DNS TXT record with encoded data",
+    "description": "Detects DNS tunneling or DGA-based C2 communication",
+    "investigation_focus": "Analyze DNS query patterns, check for DNS tunneling tools, identify the process making queries.",
+    "severity": "high",
+    "mitre_techniques": ["T1071.004", "T1568.002"],
+    "keywords": ["dns", "tunneling", "dga", "domain generation"]
+  }
+]

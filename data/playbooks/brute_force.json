@@ -1,0 +1,36 @@
+{
+  "name": "Brute Force Attack Investigation Playbook",
+  "description": "Standard operating procedure for investigating brute force and credential stuffing attacks",
+  "keywords": ["brute force", "password spray", "credential stuffing", "failed login", "authentication failure", "multiple attempts", "account lockout"],
+  "mitre_techniques": ["T1110", "T1110.001", "T1110.002", "T1110.003", "T1110.004"],
+  "severity": "medium",
+  "investigation_steps": [
+    "Identify the targeted account(s)",
+    "Identify the source IP(s) of the attack",
+    "Determine if attack is distributed (multiple IPs) or single source",
+    "Check if any login attempts were successful",
+    "Review geographic location of source IPs",
+    "Check if source IPs are known VPN/proxy/Tor exit nodes",
+    "Determine if attack targets specific accounts or all accounts",
+    "Review authentication logs for patterns",
+    "Check password lists used (if credential stuffing)",
+    "Verify account lockout policies are working"
+  ],
+  "containment_steps": [
+    "Block attacking IP addresses at firewall",
+    "Implement rate limiting on authentication endpoints",
+    "Enable CAPTCHA for affected services",
+    "Force password reset for any successfully compromised accounts",
+    "Enable MFA for targeted accounts",
+    "Review and strengthen password policies",
+    "Implement geographic-based access restrictions if appropriate",
+    "Add attacking IPs to threat intelligence blocklist"
+  ],
+  "data_sources": ["SIEM", "Active Directory", "Authentication Logs", "Firewall", "WAF"],
+  "escalation_criteria": [
+    "Successful authentication detected",
+    "High-value accounts targeted",
+    "Attack from multiple distributed sources",
+    "Internal source detected"
+  ]
+}

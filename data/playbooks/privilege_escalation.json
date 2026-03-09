@@ -1,0 +1,36 @@
+{
+  "name": "Privilege Escalation Investigation Playbook",
+  "description": "Standard operating procedure for investigating privilege escalation attempts",
+  "keywords": ["privilege escalation", "admin access", "elevated privileges", "sudo", "runas", "uac bypass", "local admin", "root"],
+  "mitre_techniques": ["T1548", "T1068", "T1134", "T1078"],
+  "severity": "high",
+  "investigation_steps": [
+    "Identify the user account attempting privilege escalation",
+    "Determine the method used for escalation",
+    "Review process execution leading to escalation",
+    "Check for exploitation of known vulnerabilities",
+    "Review changes to user group memberships",
+    "Check for UAC bypass techniques",
+    "Analyze tools used (exploit frameworks, scripts)",
+    "Determine if escalation was successful",
+    "Review actions taken with elevated privileges",
+    "Identify initial access vector"
+  ],
+  "containment_steps": [
+    "Disable the compromised user account",
+    "Remove unauthorized privilege assignments",
+    "Patch exploited vulnerabilities",
+    "Block exploitation tools at EDR",
+    "Review and audit privileged access",
+    "Implement least privilege principles",
+    "Enable enhanced monitoring for privileged actions",
+    "Reset credentials for affected accounts"
+  ],
+  "data_sources": ["EDR", "Windows Event Logs", "SIEM", "Active Directory"],
+  "escalation_criteria": [
+    "Domain admin privileges obtained",
+    "Critical system access gained",
+    "Zero-day exploit used",
+    "Multiple accounts affected"
+  ]
+}

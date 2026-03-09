@@ -1,0 +1,28 @@
+{
+  "http://malware-download.evil.com/payload.exe": {
+    "ioc_type": "url",
+    "reputation": "malicious",
+    "threat_score": 98,
+    "threat_types": ["malware", "dropper"],
+    "threat_context": "Direct malware download URL serving trojan payload",
+    "source": "mock_threat_intel",
+    "first_seen": "2024-02-01"
+  },
+  "https://login-secure-update.com/microsoft/signin": {
+    "ioc_type": "url",
+    "reputation": "malicious",
+    "threat_score": 96,
+    "threat_types": ["phishing", "credential_theft"],
+    "threat_context": "Microsoft credential phishing page",
+    "source": "mock_threat_intel",
+    "first_seen": "2024-11-15"
+  },
+  "http://pastebin.com/raw/abc123": {
+    "ioc_type": "url",
+    "reputation": "suspicious",
+    "threat_score": 60,
+    "threat_types": ["hosting"],
+    "threat_context": "Pastebin URL - commonly used for malicious script hosting",
+    "source": "mock_threat_intel"
+  }
+}

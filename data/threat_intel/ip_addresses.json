@@ -1,0 +1,49 @@
+{
+  "185.220.101.1": {
+    "ioc_type": "ip",
+    "reputation": "malicious",
+    "threat_score": 95,
+    "threat_types": ["tor_exit", "scanner"],
+    "threat_context": "Known Tor exit node frequently used for malicious scanning activity",
+    "source": "mock_threat_intel",
+    "first_seen": "2024-01-15",
+    "last_seen": "2025-03-01"
+  },
+  "45.33.32.156": {
+    "ioc_type": "ip",
+    "reputation": "malicious",
+    "threat_score": 88,
+    "threat_types": ["c2", "malware"],
+    "threat_context": "Associated with Cobalt Strike C2 infrastructure",
+    "source": "mock_threat_intel",
+    "first_seen": "2024-06-01",
+    "last_seen": "2025-02-15"
+  },
+  "192.168.1.100": {
+    "ioc_type": "ip",
+    "reputation": "clean",
+    "threat_score": 0,
+    "threat_types": [],
+    "threat_context": "Private IP address - internal network",
+    "source": "mock_threat_intel"
+  },
+  "103.224.182.250": {
+    "ioc_type": "ip",
+    "reputation": "suspicious",
+    "threat_score": 65,
+    "threat_types": ["proxy", "vpn"],
+    "threat_context": "VPN/Proxy service - commonly used to mask origin",
+    "source": "mock_threat_intel",
+    "first_seen": "2024-03-10"
+  },
+  "198.51.100.23": {
+    "ioc_type": "ip",
+    "reputation": "malicious",
+    "threat_score": 92,
+    "threat_types": ["phishing", "hosting"],
+    "threat_context": "Hosts multiple phishing pages targeting financial institutions",
+    "source": "mock_threat_intel",
+    "first_seen": "2024-09-20",
+    "last_seen": "2025-02-28"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Phishing Investigation Playbook",
+  "description": "Standard operating procedure for investigating phishing attacks and suspicious emails",
+  "keywords": ["phishing", "suspicious email", "malicious link", "credential harvest", "spearphishing", "email attachment", "fake login", "spoofed sender"],
+  "mitre_techniques": ["T1566", "T1566.001", "T1566.002", "T1204"],
+  "severity": "high",
+  "investigation_steps": [
+    "Identify the affected user(s) and their email addresses",
+    "Retrieve the original email from email gateway or mail server",
+    "Analyze email headers for sender IP, SPF/DKIM/DMARC results",
+    "Extract and analyze any URLs in the email body (do not click - use sandbox)",
+    "Extract and analyze any attachments in a sandbox environment",
+    "Check if user clicked any links or opened attachments",
+    "Search email gateway for similar emails sent to other users",
+    "Check web proxy logs for connections to malicious URLs",
+    "Review EDR for any suspicious process execution post-email",
+    "Check for credential submission to phishing sites"
+  ],
+  "containment_steps": [
+    "Block sender email address and domain at email gateway",
+    "Block malicious URLs/domains at web proxy and firewall",
+    "Quarantine the phishing email across all mailboxes",
+    "If credentials compromised: force password reset",
+    "If credentials compromised: revoke active sessions",
+    "Enable MFA if not already enabled",
+    "Submit malicious URLs/files to threat intelligence platforms"
+  ],
+  "data_sources": ["Email Gateway", "Mail Server", "Web Proxy", "EDR", "SIEM"],
+  "escalation_criteria": [
+    "User confirmed clicking link or opening attachment",
+    "Credential submission detected",
+    "Malware execution confirmed",
+    "Multiple users affected"
+  ]
+}

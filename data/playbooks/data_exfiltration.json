@@ -1,0 +1,36 @@
+{
+  "name": "Data Exfiltration Investigation Playbook",
+  "description": "Standard operating procedure for investigating suspected data exfiltration",
+  "keywords": ["exfiltration", "data leak", "data theft", "unauthorized transfer", "large upload", "cloud upload", "usb", "data staging"],
+  "mitre_techniques": ["T1041", "T1048", "T1567", "T1560", "T1052"],
+  "severity": "critical",
+  "investigation_steps": [
+    "Identify the user/system involved in potential exfiltration",
+    "Determine the destination of data transfer (IP, domain, service)",
+    "Calculate the volume of data transferred",
+    "Identify what data was accessed prior to transfer",
+    "Check DLP alerts for sensitive data matches",
+    "Review cloud storage access logs (OneDrive, Google Drive, etc.)",
+    "Check for data compression/archiving activities",
+    "Review USB device connection logs",
+    "Analyze network traffic for unusual protocols or destinations",
+    "Interview the user if insider threat suspected"
+  ],
+  "containment_steps": [
+    "Block the exfiltration destination at firewall/proxy",
+    "Disable user account if malicious intent confirmed",
+    "Revoke cloud storage access tokens",
+    "Implement USB device restrictions",
+    "Enable enhanced DLP monitoring",
+    "Preserve evidence for legal/HR action",
+    "Notify legal and compliance teams",
+    "Assess regulatory notification requirements"
+  ],
+  "data_sources": ["DLP", "Web Proxy", "Firewall", "Cloud Access Security Broker", "EDR", "USB Logs"],
+  "escalation_criteria": [
+    "Confirmed sensitive data exfiltration",
+    "PII or regulated data involved",
+    "Intentional insider activity confirmed",
+    "Large volume of data transferred"
+  ]
+}

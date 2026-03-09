@@ -1,0 +1,36 @@
+{
+  "name": "Insider Threat Investigation Playbook",
+  "description": "Standard operating procedure for investigating potential insider threats and policy violations",
+  "keywords": ["insider threat", "policy violation", "unauthorized access", "employee", "contractor", "terminated", "disgruntled", "data theft"],
+  "mitre_techniques": ["T1078", "T1567", "T1052", "T1048"],
+  "severity": "high",
+  "investigation_steps": [
+    "Identify the user under investigation",
+    "Review user's recent file access patterns",
+    "Check for unusual working hours access",
+    "Review email communications (with proper authorization)",
+    "Check cloud storage upload activities",
+    "Review USB device usage logs",
+    "Analyze badge access logs for physical access",
+    "Check for access to data outside job function",
+    "Review print job logs",
+    "Coordinate with HR for employment status"
+  ],
+  "containment_steps": [
+    "Disable user account if confirmed threat",
+    "Revoke all access tokens and sessions",
+    "Block cloud storage access",
+    "Disable USB ports on user's systems",
+    "Preserve evidence for legal proceedings",
+    "Coordinate with HR and Legal",
+    "Review access of similar role users",
+    "Implement enhanced monitoring"
+  ],
+  "data_sources": ["DLP", "SIEM", "Email Gateway", "CASB", "Badge Access", "HR Systems"],
+  "escalation_criteria": [
+    "Confirmed malicious intent",
+    "Sensitive data accessed or exfiltrated",
+    "Regulatory data involved",
+    "Terminated employee access"
+  ]
+}

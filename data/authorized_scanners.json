@@ -1,0 +1,45 @@
+{
+  "scanners": [
+    {
+      "name": "Qualys Scanner",
+      "description": "Authorized vulnerability scanner for internal assessments",
+      "ip_addresses": ["10.1.100.10", "10.1.100.11", "10.1.100.12"],
+      "ip_ranges": ["10.1.100.0/24"],
+      "owner": "Security Team",
+      "contact": "vuln-scanning@company.com"
+    },
+    {
+      "name": "Nessus Scanner",
+      "description": "Tenable Nessus scanner for compliance scanning",
+      "ip_addresses": ["10.2.50.5", "10.2.50.6"],
+      "ip_ranges": [],
+      "owner": "IT Security",
+      "contact": "it-security@company.com"
+    },
+    {
+      "name": "Rapid7 InsightVM",
+      "description": "Rapid7 vulnerability management scanner",
+      "ip_addresses": ["10.3.25.100"],
+      "ip_ranges": ["10.3.25.0/24"],
+      "owner": "Vulnerability Management Team",
+      "contact": "vuln-mgmt@company.com"
+    },
+    {
+      "name": "External Penetration Test",
+      "description": "Authorized external penetration testing (quarterly)",
+      "ip_addresses": ["203.0.113.50", "203.0.113.51"],
+      "ip_ranges": [],
+      "owner": "Third Party - SecurePenTest Inc",
+      "contact": "pentests@company.com",
+      "valid_until": "2026-06-30"
+    },
+    {
+      "name": "Web Application Scanner",
+      "description": "Burp Suite Enterprise for web application scanning",
+      "ip_addresses": ["10.4.10.20", "10.4.10.21"],
+      "ip_ranges": [],
+      "owner": "Application Security Team",
+      "contact": "appsec@company.com"
+    }
+  ]
+}

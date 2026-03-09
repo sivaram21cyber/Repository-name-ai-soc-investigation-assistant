@@ -1,0 +1,144 @@
+{
+  "sources": [
+    {
+      "name": "CrowdStrike Falcon",
+      "type": "EDR",
+      "description": "Endpoint detection and response platform for host-based investigation and threat hunting",
+      "relevance": ["malware", "process", "host", "file", "endpoint", "execution"],
+      "queries": [
+        "Process execution timeline",
+        "File write/delete activity",
+        "Network connections by process",
+        "Persistence mechanisms",
+        "Lateral movement detection"
+      ],
+      "documentation_url": "https://falcon.crowdstrike.com"
+    },
+    {
+      "name": "Splunk SIEM",
+      "type": "SIEM",
+      "description": "Security information and event management for log correlation and analysis",
+      "relevance": ["all", "correlation", "logs", "timeline", "user", "authentication"],
+      "queries": [
+        "User activity timeline",
+        "Authentication events",
+        "Cross-source correlation",
+        "Alert investigation",
+        "Historical analysis"
+      ],
+      "documentation_url": "https://splunk.com"
+    },
+    {
+      "name": "Palo Alto Firewall",
+      "type": "Firewall",
+      "description": "Network security and traffic analysis",
+      "relevance": ["ip", "network", "connection", "port", "traffic", "block"],
+      "queries": [
+        "Traffic logs by IP",
+        "Blocked connections",
+        "Application identification",
+        "Threat prevention logs",
+        "URL filtering logs"
+      ],
+      "documentation_url": "https://paloaltonetworks.com"
+    },
+    {
+      "name": "Zscaler Web Proxy",
+      "type": "Proxy",
+      "description": "Cloud web security gateway for web traffic inspection",
+      "relevance": ["url", "web", "domain", "http", "https", "proxy", "download"],
+      "queries": [
+        "Web browsing history",
+        "File downloads",
+        "Blocked URLs",
+        "SSL inspection events",
+        "Cloud application usage"
+      ],
+      "documentation_url": "https://zscaler.com"
+    },
+    {
+      "name": "Microsoft Azure AD",
+      "type": "Identity",
+      "description": "Cloud identity and access management",
+      "relevance": ["user", "identity", "authentication", "azure", "cloud", "sso", "mfa"],
+      "queries": [
+        "Sign-in logs",
+        "Risky sign-ins",
+        "Conditional access events",
+        "MFA authentication details",
+        "Application access"
+      ],
+      "documentation_url": "https://portal.azure.com"
+    },
+    {
+      "name": "Proofpoint Email Gateway",
+      "type": "Email",
+      "description": "Email security gateway for threat detection and analysis",
+      "relevance": ["email", "phishing", "mail", "attachment", "spam", "sender"],
+      "queries": [
+        "Email trace",
+        "Attachment analysis",
+        "Sender reputation",
+        "URL clicks",
+        "Quarantined messages"
+      ],
+      "documentation_url": "https://proofpoint.com"
+    },
+    {
+      "name": "Active Directory",
+      "type": "Directory",
+      "description": "Enterprise directory service for user and computer management",
+      "relevance": ["user", "group", "computer", "ad", "authentication", "kerberos"],
+      "queries": [
+        "User group memberships",
+        "Recent password changes",
+        "Account status",
+        "Computer objects",
+        "Administrative access"
+      ],
+      "documentation_url": "https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/"
+    },
+    {
+      "name": "Netskope CASB",
+      "type": "CASB",
+      "description": "Cloud access security broker for SaaS application monitoring",
+      "relevance": ["cloud", "saas", "upload", "download", "sharing", "dlp"],
+      "queries": [
+        "Cloud application usage",
+        "File uploads to cloud",
+        "Sharing activities",
+        "DLP violations",
+        "Risky applications"
+      ],
+      "documentation_url": "https://netskope.com"
+    },
+    {
+      "name": "Infoblox DNS",
+      "type": "DNS",
+      "description": "DNS security and analytics platform",
+      "relevance": ["dns", "domain", "resolution", "tunneling", "dga"],
+      "queries": [
+        "DNS query logs",
+        "NXDOMAIN responses",
+        "DGA detection",
+        "DNS tunneling analysis",
+        "Threat intelligence matches"
+      ],
+      "documentation_url": "https://infoblox.com"
+    },
+    {
+      "name": "Carbon Black Response",
+      "type": "EDR",
+      "description": "Endpoint detection and response for advanced threat hunting",
+      "relevance": ["endpoint", "process", "file", "registry", "memory"],
+      "queries": [
+        "Process tree analysis",
+        "Binary analysis",
+        "Registry modifications",
+        "Threat intelligence hits",
+        "Watchlist matches"
+      ],
+      "documentation_url": "https://carbonblack.com"
+    }
+  ]
+}

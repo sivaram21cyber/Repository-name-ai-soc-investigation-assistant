@@ -1,0 +1,8 @@
+{
+  "investigations": [],
+  "metadata": {
+    "created": "2025-03-09T00:00:00Z",
+    "version": "1.0",
+    "description": "Storage for past analyzed alerts and investigation outcomes"
+  }
+}

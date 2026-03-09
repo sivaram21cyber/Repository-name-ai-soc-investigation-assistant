@@ -1,0 +1,36 @@
+{
+  "name": "Command and Control Investigation Playbook",
+  "description": "Standard operating procedure for investigating C2 communication and beaconing activity",
+  "keywords": ["c2", "c&c", "command and control", "beacon", "callback", "implant", "bot", "botnet", "covert channel"],
+  "mitre_techniques": ["T1071", "T1071.001", "T1071.004", "T1105", "T1573"],
+  "severity": "critical",
+  "investigation_steps": [
+    "Identify the infected endpoint(s) exhibiting C2 behavior",
+    "Extract C2 domains/IPs from network traffic",
+    "Analyze beaconing patterns (interval, jitter, data size)",
+    "Check C2 infrastructure against threat intelligence",
+    "Identify the malware/implant responsible for C2",
+    "Review DNS queries for DGA or DNS tunneling indicators",
+    "Check for encrypted traffic to unusual destinations",
+    "Map all endpoints communicating with the C2",
+    "Identify data being exfiltrated via C2 channel",
+    "Determine initial infection vector"
+  ],
+  "containment_steps": [
+    "Block C2 domains/IPs at firewall and proxy",
+    "Isolate infected endpoints",
+    "Sinkhole C2 domains if possible",
+    "Remove malware/implant from infected systems",
+    "Reset credentials on affected systems",
+    "Implement DNS filtering for known malicious domains",
+    "Enable SSL inspection for suspicious destinations",
+    "Hunt for additional compromised systems"
+  ],
+  "data_sources": ["Firewall", "Web Proxy", "DNS Logs", "EDR", "Network Traffic Analysis"],
+  "escalation_criteria": [
+    "Active data exfiltration detected",
+    "Multiple systems infected",
+    "Critical systems affected",
+    "Known APT infrastructure identified"
+  ]
+}

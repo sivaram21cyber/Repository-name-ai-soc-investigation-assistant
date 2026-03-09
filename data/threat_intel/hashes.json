@@ -1,0 +1,43 @@
+{
+  "44d88612fea8a8f36de82e1278abb02f": {
+    "ioc_type": "hash",
+    "hash_type": "md5",
+    "reputation": "malicious",
+    "threat_score": 100,
+    "threat_types": ["eicar", "test"],
+    "threat_context": "EICAR test file - used for AV testing",
+    "file_name": "eicar.com",
+    "source": "mock_threat_intel"
+  },
+  "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f": {
+    "ioc_type": "hash",
+    "hash_type": "sha256",
+    "reputation": "malicious",
+    "threat_score": 95,
+    "threat_types": ["ransomware", "lockbit"],
+    "threat_context": "LockBit ransomware payload",
+    "file_name": "lockbit.exe",
+    "source": "mock_threat_intel",
+    "first_seen": "2024-04-15"
+  },
+  "e99a18c428cb38d5f260853678922e03": {
+    "ioc_type": "hash",
+    "hash_type": "md5",
+    "reputation": "malicious",
+    "threat_score": 90,
+    "threat_types": ["trojan", "emotet"],
+    "threat_context": "Emotet banking trojan dropper",
+    "file_name": "invoice.doc",
+    "source": "mock_threat_intel",
+    "first_seen": "2024-07-01"
+  },
+  "098f6bcd4621d373cade4e832627b4f6": {
+    "ioc_type": "hash",
+    "hash_type": "md5",
+    "reputation": "clean",
+    "threat_score": 0,
+    "threat_types": [],
+    "threat_context": "Common test string hash - benign",
+    "source": "mock_threat_intel"
+  }
+}

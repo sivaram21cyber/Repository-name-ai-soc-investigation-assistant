@@ -1,0 +1,36 @@
+{
+  "name": "Lateral Movement Investigation Playbook",
+  "description": "Standard operating procedure for investigating lateral movement within the network",
+  "keywords": ["lateral movement", "pass the hash", "pass the ticket", "remote execution", "psexec", "wmi", "winrm", "rdp", "smb", "admin share"],
+  "mitre_techniques": ["T1021", "T1021.001", "T1021.002", "T1550", "T1550.002"],
+  "severity": "critical",
+  "investigation_steps": [
+    "Identify source and destination systems of lateral movement",
+    "Determine the account(s) used for lateral movement",
+    "Review authentication logs for the involved account",
+    "Check for pass-the-hash or pass-the-ticket indicators",
+    "Review process execution on destination systems",
+    "Identify the initial compromise point",
+    "Map all systems accessed by the compromised account",
+    "Check for credential dumping activities (LSASS access)",
+    "Review scheduled tasks and services created remotely",
+    "Check for data staging or exfiltration"
+  ],
+  "containment_steps": [
+    "Disable the compromised account(s)",
+    "Isolate affected systems from the network",
+    "Block lateral movement tools at EDR",
+    "Reset passwords for all affected accounts",
+    "Reset Kerberos tickets (krbtgt if golden ticket suspected)",
+    "Enable enhanced logging on critical systems",
+    "Implement network segmentation",
+    "Review and restrict admin access"
+  ],
+  "data_sources": ["EDR", "Active Directory", "SIEM", "Windows Event Logs", "Network Traffic"],
+  "escalation_criteria": [
+    "Domain admin account compromised",
+    "Critical servers accessed",
+    "Golden/Silver ticket attack detected",
+    "Multiple systems compromised"
+  ]
+}
