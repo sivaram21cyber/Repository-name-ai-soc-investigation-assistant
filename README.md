@@ -8,7 +8,7 @@ A comprehensive Streamlit-based application that helps Security Operations Cente
 - **MITRE ATT&CK Mapping**: Maps alerts to relevant MITRE ATT&CK techniques and tactics
 - **Playbook Matching**: Matches alerts to SOC playbooks using keyword or semantic (vector) search
 - **Detection Rule Context**: Provides detection logic and investigation focus areas
-- **Threat Intelligence**: Mock threat intel enrichment for IOC reputation analysis
+- **Threat Intelligence**: Offline IOC lookups against curated entries and any blocklist feeds you drop in. Indicators with no match are reported as unknown, never guessed
 - **Investigation Sources**: Suggests relevant data sources (EDR, SIEM, Firewall, etc.) for investigation
 - **AI Investigation Guidance**: Generates comprehensive investigation guidance using local LLM (Ollama)
 - **Investigation Memory**: Stores past investigations for reference
@@ -21,10 +21,11 @@ A comprehensive Streamlit-based application that helps Security Operations Cente
 
 ## 🛠️ Installation
 
-### 1. Clone or Navigate to the Project
+### 1. Clone the Project
 
 ```bash
-cd /home/ubuntu/ir_assistant
+git clone https://github.com/sivaram21cyber/ai-soc-investigation-assistant.git
+cd ai-soc-investigation-assistant
 ```
 
 ### 2. Create Virtual Environment (Recommended)
@@ -68,7 +69,7 @@ The application will be available at `http://localhost:8501`
 ## 📁 Project Structure
 
 ```
-ir_assistant/
+ai-soc-investigation-assistant/
 ├── app.py                          # Main Streamlit application
 ├── llm_interface.py                # Ollama LLM integration
 ├── requirements.txt                # Python dependencies
@@ -80,14 +81,15 @@ ir_assistant/
 │   ├── mitre_mapper.py            # MITRE ATT&CK technique mapping
 │   ├── playbook_engine.py         # Keyword-based playbook matching
 │   ├── playbook_vector_engine.py  # Semantic playbook search (ChromaDB)
-│   ├── threat_intel_engine.py     # Mock threat intelligence
+│   ├── threat_intel_engine.py     # Offline threat intel lookups (curated + feeds)
 │   ├── detection_dictionary_engine.py  # Detection rule matching
 │   └── investigation_source_engine.py  # Investigation source suggestions
 │
 ├── utils/                          # Utility modules
 │   ├── __init__.py
 │   ├── log_parser.py              # Alert text parsing
-│   └── prompt_builder.py          # LLM prompt construction
+│   ├── prompt_builder.py          # LLM prompt construction
+│   └── text_match.py              # Whole-word keyword and labelled-field matching
 │
 ├── data/                           # Data files
 │   ├── playbooks/                 # SOC playbook definitions
@@ -101,17 +103,20 @@ ir_assistant/
 │   │   └── insider_threat.json
 │   ├── detection_dictionary/      # Detection rules
 │   │   └── rules.json
-│   ├── threat_intel/              # Mock threat intelligence
+│   ├── threat_intel/              # Curated demo intel (fictitious, reserved ranges)
 │   │   ├── ip_addresses.json
 │   │   ├── domains.json
 │   │   ├── hashes.json
-│   │   └── urls.json
+│   │   ├── urls.json
+│   │   └── feeds/                 # Drop-in blocklists (*.txt, *.csv), git-ignored
 │   ├── investigation_sources.json # Investigation data sources
 │   ├── authorized_scanners.json   # Authorized scanner whitelist
-│   └── investigation_memory.json  # Past investigations storage
+│   └── investigation_memory.json  # Past investigations (created at runtime, git-ignored)
 │
-└── vector_store/                   # ChromaDB vector storage
-    └── chroma_db/
+├── tests/
+│   └── test_fixes.py              # Matching and threat intel regression tests
+│
+└── vector_store/                   # ChromaDB storage (built on first run, git-ignored)
 ```
 
 ## 🔄 Analysis Pipeline
@@ -144,7 +149,7 @@ Host: WORKSTATION-001
 User: john.doe
 Process: powershell.exe -enc SQBFAFgAIAAoAE4AZQB3...
 Parent Process: explorer.exe
-Destination IP: 45.33.32.156
+Destination IP: 203.0.113.66
 Time: 2025-03-09 10:30:45 UTC
 Severity: High
 ```
@@ -202,12 +207,17 @@ Add rules to `data/detection_dictionary/rules.json`:
 
 ### Adding Threat Intelligence
 
-Add IOC data to files in `data/threat_intel/`:
+Lookups are offline and never invent a verdict. An IOC is checked against two local sources:
 
-- `ip_addresses.json` - IP reputation data
-- `domains.json` - Domain reputation data
-- `hashes.json` - File hash reputation data
-- `urls.json` - URL reputation data
+1. **Curated entries** in `data/threat_intel/*.json`, keyed by indicator, with reputation, score and context.
+   The bundled entries are fictitious demo data that use documentation IP ranges (RFC 5737) and `example.*`
+   domains, plus the EICAR test file hashes.
+2. **Blocklist feeds** in `data/threat_intel/feeds/`: any `.txt` or `.csv` file, one indicator per line, `#` for
+   comments. Exports such as abuse.ch Feodo Tracker (IPs), URLhaus (URLs) or MalwareBazaar (SHA256) work as they are.
+   Download them on a connected machine and copy them in. Feed files are git-ignored.
+
+Domains also match a listed parent domain, and URLs fall back to their host. Anything else comes back as
+`unknown`, and the LLM prompt states that unknown means "not found", not clean.
 
 ## 🏗️ Architecture
 
@@ -243,10 +253,27 @@ Add IOC data to files in `data/threat_intel/`:
 This application is designed to work completely offline:
 
 - **Local LLM**: Uses Ollama running locally
-- **Mock Threat Intel**: Pre-loaded threat intelligence data
+- **Local Threat Intel**: Curated entries and blocklist files read from disk
 - **Local Vector Store**: ChromaDB persists embeddings locally
 
-No external API calls are made during analysis.
+No external API calls are made during analysis. The one exception is the first use of semantic search, when
+sentence-transformers downloads the `all-MiniLM-L6-v2` embedding model; after that it runs from the local cache.
+
+## 🎯 Matching Rules
+
+Keyword matching (MITRE mapping, alert type, playbooks, detection rules) is whole-word: `sam` does not match
+`sample`, and `c2` does not match a hash that happens to contain those characters. Common endings are allowed, so
+`scan` still matches `scanning` and `encrypt` matches `encryption`. Usernames, hostnames, source and destination are
+only read from labelled fields (`User: x`, `hostname=y`, `"src_ip": "z"`), so prose such as "failed login attempts"
+is never mistaken for a username.
+
+## 🧪 Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests use the standard library only and do not need Ollama.
 
 ## 🐛 Troubleshooting
 
@@ -288,7 +315,7 @@ ollama pull llama3.2:1b  # Smaller model
 
 ## 📝 License
 
-MIT License - Feel free to use and modify for your SOC operations.
+MIT, see [LICENSE](LICENSE).
 
 ## 🤝 Contributing
 
