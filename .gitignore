@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.env
+
+# Runtime data
+data/investigation_memory.json
+vector_store/
+
+# Real threat intel feeds stay local (the example feed is fictitious)
+data/threat_intel/feeds/*
+!data/threat_intel/feeds/README.md
+!data/threat_intel/feeds/example-feed.txt
+
+# Tool and OS clutter
+.abacus.donotdelete
+.DS_Store
