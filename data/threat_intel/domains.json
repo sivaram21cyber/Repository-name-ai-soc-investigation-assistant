@@ -1,48 +1,53 @@
 {
-  "malware-download.evil.com": {
-    "ioc_type": "domain",
-    "reputation": "malicious",
-    "threat_score": 98,
-    "threat_types": ["malware", "dropper"],
-    "threat_context": "Known malware distribution domain serving various payloads",
-    "source": "mock_threat_intel",
-    "first_seen": "2024-02-01",
-    "last_seen": "2025-03-05"
-  },
-  "login-secure-update.com": {
+  "malware-download.example.com": {
     "ioc_type": "domain",
     "reputation": "malicious",
     "threat_score": 95,
-    "threat_types": ["phishing", "credential_theft"],
-    "threat_context": "Phishing domain impersonating Microsoft login pages",
-    "source": "mock_threat_intel",
-    "first_seen": "2024-11-15",
-    "last_seen": "2025-03-01"
+    "threat_types": [
+      "malware",
+      "dropper"
+    ],
+    "threat_context": "Fictitious demo entry: simulated malware distribution domain",
+    "source": "demo_data"
   },
-  "c2-beacon.attacker.net": {
+  "login-secure-update.example.net": {
     "ioc_type": "domain",
     "reputation": "malicious",
-    "threat_score": 99,
-    "threat_types": ["c2", "apt"],
-    "threat_context": "Command and control domain associated with APT group activity",
-    "source": "mock_threat_intel",
-    "first_seen": "2024-05-20"
+    "threat_score": 92,
+    "threat_types": [
+      "phishing",
+      "credential_theft"
+    ],
+    "threat_context": "Fictitious demo entry: simulated credential phishing domain",
+    "source": "demo_data"
   },
-  "legitimate-business.com": {
+  "c2-beacon.example.org": {
     "ioc_type": "domain",
-    "reputation": "clean",
-    "threat_score": 5,
-    "threat_types": [],
-    "threat_context": "Legitimate business website with good reputation",
-    "source": "mock_threat_intel"
+    "reputation": "malicious",
+    "threat_score": 95,
+    "threat_types": [
+      "c2"
+    ],
+    "threat_context": "Fictitious demo entry: simulated C2 domain",
+    "source": "demo_data"
   },
-  "suspicious-tracker.xyz": {
+  "tracker.example.net": {
     "ioc_type": "domain",
     "reputation": "suspicious",
     "threat_score": 55,
-    "threat_types": ["tracking", "adware"],
-    "threat_context": "Tracking domain associated with potentially unwanted programs",
-    "source": "mock_threat_intel",
-    "first_seen": "2024-08-01"
+    "threat_types": [
+      "tracking",
+      "adware"
+    ],
+    "threat_context": "Fictitious demo entry: simulated adware tracking domain",
+    "source": "demo_data"
+  },
+  "intranet.example.com": {
+    "ioc_type": "domain",
+    "reputation": "clean",
+    "threat_score": 0,
+    "threat_types": [],
+    "threat_context": "Fictitious demo entry: simulated internal site",
+    "source": "demo_data"
   }
 }

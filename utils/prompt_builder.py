@@ -96,13 +96,23 @@ Be thorough but concise. Focus on actionable guidance."""
                 prompt_parts.append(f"**Investigation Focus**: {detection_rule.get('investigation_focus', '')}")
             prompt_parts.append("")
         
-        # Threat intelligence
+        # Threat intelligence: listed hits first, and say plainly that "unknown" is not a verdict
         if threat_intel and threat_intel.get('enrichments'):
-            prompt_parts.append("## Threat Intelligence")
-            for ioc_value, intel in list(threat_intel['enrichments'].items())[:5]:
+            prompt_parts.append("## Threat Intelligence (local data only)")
+            prompt_parts.append(
+                "Reputations below come from local intel files. 'unknown' means the indicator was not found; "
+                "it is neither clean nor malicious. Do not state a reputation that is not listed here."
+            )
+            severity = {'malicious': 0, 'suspicious': 1, 'clean': 2}
+            ranked = sorted(
+                threat_intel['enrichments'].items(),
+                key=lambda item: severity.get(item[1].get('reputation'), 3)
+            )
+            for ioc_value, intel in ranked[:8]:
                 reputation = intel.get('reputation', 'unknown')
                 context = intel.get('threat_context', 'No context available')
-                prompt_parts.append(f"- **{ioc_value}**: {reputation} - {context}")
+                source = intel.get('source') or 'no match'
+                prompt_parts.append(f"- **{ioc_value}**: {reputation} (source: {source}) - {context}")
             prompt_parts.append("")
         
         # Investigation sources

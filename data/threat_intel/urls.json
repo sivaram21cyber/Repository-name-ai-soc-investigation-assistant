@@ -1,28 +1,33 @@
 {
-  "http://malware-download.evil.com/payload.exe": {
+  "http://malware-download.example.com/payload.exe": {
     "ioc_type": "url",
     "reputation": "malicious",
-    "threat_score": 98,
-    "threat_types": ["malware", "dropper"],
-    "threat_context": "Direct malware download URL serving trojan payload",
-    "source": "mock_threat_intel",
-    "first_seen": "2024-02-01"
+    "threat_score": 95,
+    "threat_types": [
+      "malware",
+      "dropper"
+    ],
+    "threat_context": "Fictitious demo entry: simulated malware download URL",
+    "source": "demo_data"
   },
-  "https://login-secure-update.com/microsoft/signin": {
+  "https://login-secure-update.example.net/signin": {
     "ioc_type": "url",
     "reputation": "malicious",
-    "threat_score": 96,
-    "threat_types": ["phishing", "credential_theft"],
-    "threat_context": "Microsoft credential phishing page",
-    "source": "mock_threat_intel",
-    "first_seen": "2024-11-15"
+    "threat_score": 92,
+    "threat_types": [
+      "phishing"
+    ],
+    "threat_context": "Fictitious demo entry: simulated credential phishing page",
+    "source": "demo_data"
   },
-  "http://pastebin.com/raw/abc123": {
+  "https://paste.example.org/raw/abc123": {
     "ioc_type": "url",
     "reputation": "suspicious",
     "threat_score": 60,
-    "threat_types": ["hosting"],
-    "threat_context": "Pastebin URL - commonly used for malicious script hosting",
-    "source": "mock_threat_intel"
+    "threat_types": [
+      "hosting"
+    ],
+    "threat_context": "Fictitious demo entry: simulated paste-site script hosting",
+    "source": "demo_data"
   }
 }
