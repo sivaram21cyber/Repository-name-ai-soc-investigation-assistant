@@ -10,6 +10,8 @@ import json
 from typing import List, Dict, Any, Optional
 import logging
 
+from utils.text_match import contains_keyword
+
 logger = logging.getLogger(__name__)
 
 
@@ -71,7 +73,6 @@ class PlaybookEngine:
         if not alert_text or not self.playbooks:
             return None
         
-        alert_lower = alert_text.lower()
         best_match = None
         best_score = 0
         
@@ -80,11 +81,11 @@ class PlaybookEngine:
             keywords = playbook.get('keywords', [])
             
             for keyword in keywords:
-                if keyword.lower() in alert_lower:
+                if contains_keyword(alert_text, keyword):
                     score += 1
             
-            # Also check name and description
-            if playbook.get('name', '').lower() in alert_lower:
+            # Also check the playbook name
+            if contains_keyword(alert_text, playbook.get('name', '')):
                 score += 2
             
             if score > best_score:

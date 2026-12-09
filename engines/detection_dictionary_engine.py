@@ -10,6 +10,8 @@ import json
 from typing import Dict, Any, List, Optional
 import logging
 
+from utils.text_match import contains_keyword
+
 logger = logging.getLogger(__name__)
 
 
@@ -72,7 +74,6 @@ class DetectionDictionaryEngine:
         if not alert_text or not self.rules:
             return None
         
-        alert_lower = alert_text.lower()
         best_match = None
         best_score = 0
         
@@ -80,26 +81,25 @@ class DetectionDictionaryEngine:
             score = 0
             
             # Check rule name
-            rule_name = rule.get('rule_name', '').lower()
-            if rule_name and rule_name in alert_lower:
+            if contains_keyword(alert_text, rule.get('rule_name', '')):
                 score += 5
             
             # Check keywords
             keywords = rule.get('keywords', [])
             for keyword in keywords:
-                if keyword.lower() in alert_lower:
+                if contains_keyword(alert_text, keyword):
                     score += 1
             
             # Check MITRE techniques
             mitre = rule.get('mitre_techniques', [])
             for tech in mitre:
-                if tech.lower() in alert_lower:
+                if contains_keyword(alert_text, tech):
                     score += 2
             
             # Check data sources
             data_sources = rule.get('data_sources', [])
             for ds in data_sources:
-                if ds.lower() in alert_lower:
+                if contains_keyword(alert_text, ds):
                     score += 0.5
             
             if score > best_score:

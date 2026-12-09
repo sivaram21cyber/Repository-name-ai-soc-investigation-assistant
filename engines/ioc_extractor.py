@@ -15,6 +15,8 @@ import re
 from typing import Dict, List, Set
 import logging
 
+from utils.text_match import HOST_LABELS, USER_LABELS, labeled_values
+
 logger = logging.getLogger(__name__)
 
 
@@ -80,17 +82,11 @@ class IOCExtractor:
             re.IGNORECASE
         )
         
-        # Username patterns
-        self.username_patterns = re.compile(
-            r'(?:user(?:name)?|account|login|uid)[:\s=]+([a-zA-Z0-9_.\\-]+)',
-            re.IGNORECASE
-        )
-        
-        # Hostname patterns
-        self.hostname_patterns = re.compile(
-            r'(?:host(?:name)?|computer|machine|server|workstation)[:\s=]+([a-zA-Z0-9_.-]+)',
-            re.IGNORECASE
-        )
+        # Usernames and hostnames are only taken from labelled fields ("User: x",
+        # "hostname=y"). The old free-text patterns read "failed login attempts"
+        # as username "attempts" and "Server returned 500" as hostname "returned".
+        self.username_labels = USER_LABELS
+        self.hostname_labels = HOST_LABELS
         
         # Common private IP ranges to optionally filter
         self.private_ip_patterns = [
@@ -159,12 +155,10 @@ class IOCExtractor:
         results['emails'] = list(emails)
         
         # Extract usernames
-        username_matches = self.username_patterns.findall(text)
-        results['usernames'] = list(set(username_matches))
+        results['usernames'] = labeled_values(text, self.username_labels)
         
         # Extract hostnames
-        hostname_matches = self.hostname_patterns.findall(text)
-        results['hostnames'] = list(set(hostname_matches))
+        results['hostnames'] = labeled_values(text, self.hostname_labels)
         
         # Extract processes
         processes = set(self.process_patterns.findall(text))
