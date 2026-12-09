@@ -8,6 +8,13 @@ import re
 from typing import Dict, Any, Optional
 from datetime import datetime
 
+from utils.text_match import (
+    ACTION_LABELS, DEST_LABELS, HOST_LABELS, SEVERITY_LABELS, SOURCE_LABELS, USER_LABELS,
+    contains_keyword, labeled_value,
+)
+
+SEVERITY_VALUES = {'critical', 'high', 'medium', 'low', 'info', 'informational'}
+
 
 class LogParser:
     """
@@ -15,15 +22,16 @@ class LogParser:
     """
     
     def __init__(self):
-        # Common alert field patterns
-        self.patterns = {
-            'timestamp': r'\d{4}-\d{2}-\d{2}[T\s]\d{2}:\d{2}:\d{2}',
-            'severity': r'(?:severity|priority|level)[:\s]*(critical|high|medium|low|info)',
-            'source': r'(?:source|src)[:\s]*([\w\.-]+)',
-            'destination': r'(?:destination|dst|dest)[:\s]*([\w\.-]+)',
-            'user': r'(?:user|username|account)[:\s]*([\w\.-]+)',
-            'host': r'(?:host|hostname|computer)[:\s]*([\w\.-]+)',
-            'action': r'(?:action|event)[:\s]*(\w+)',
+        # Fields are read only when written as "Label: value" or "label=value".
+        # Free-text matching here used to return user = "name" for "Username: bob"
+        # and destination = "IP" for "Destination IP: 1.2.3.4".
+        self.timestamp_pattern = re.compile(r'\d{4}-\d{2}-\d{2}[T\s]\d{2}:\d{2}:\d{2}')
+        self.field_labels = {
+            'source': SOURCE_LABELS,
+            'destination': DEST_LABELS,
+            'user': USER_LABELS,
+            'host': HOST_LABELS,
+            'action': ACTION_LABELS,
         }
     
     def parse(self, alert_text: str) -> Dict[str, Any]:
@@ -52,10 +60,17 @@ class LogParser:
         }
         
         # Extract common fields
-        for field_name, pattern in self.patterns.items():
-            match = re.search(pattern, alert_text, re.IGNORECASE)
-            if match:
-                parsed['parsed_fields'][field_name] = match.group(1) if match.groups() else match.group(0)
+        fields = parsed['parsed_fields']
+        ts = self.timestamp_pattern.search(alert_text)
+        if ts:
+            fields['timestamp'] = ts.group(0)
+        severity = labeled_value(alert_text, SEVERITY_LABELS)
+        if severity and severity.lower() in SEVERITY_VALUES:
+            fields['severity'] = severity.lower()
+        for field_name, labels in self.field_labels.items():
+            value = labeled_value(alert_text, labels)
+            if value:
+                fields[field_name] = value
         
         # Extract alert title/name (first line or bracketed content)
         title_match = re.search(r'^([^\n]+)', alert_text)
@@ -74,8 +89,6 @@ class LogParser:
         Returns:
             Alert type string
         """
-        alert_lower = alert_text.lower()
-        
         alert_types = {
             'phishing': ['phishing', 'suspicious email', 'malicious link', 'credential harvest'],
             'malware': ['malware', 'virus', 'trojan', 'ransomware', 'backdoor', 'rootkit'],
@@ -89,8 +102,9 @@ class LogParser:
             'denial_of_service': ['dos', 'ddos', 'denial of service', 'flood'],
         }
         
+        # Whole-word matching: "c2" must not fire on a hash that contains "c2"
         for alert_type, keywords in alert_types.items():
-            if any(kw in alert_lower for kw in keywords):
+            if any(contains_keyword(alert_text, kw) for kw in keywords):
                 return alert_type
         
         return 'unknown'

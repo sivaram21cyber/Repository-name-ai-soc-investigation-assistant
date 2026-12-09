@@ -1,0 +1,6 @@
+# Example feed: fictitious values from documentation ranges (RFC 5737) and example.* domains.
+# Replace or add real exports (abuse.ch Feodo Tracker, URLhaus, MalwareBazaar) next to this file.
+203.0.113.77
+198.51.100.99
+bad-cdn.example.org
+http://downloads.example.net/stage2.ps1

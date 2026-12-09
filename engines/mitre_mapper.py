@@ -9,6 +9,8 @@ import re
 from typing import List, Dict, Any
 import logging
 
+from utils.text_match import contains_keyword
+
 logger = logging.getLogger(__name__)
 
 
@@ -127,7 +129,7 @@ class MITREMapper:
                 'name': 'OS Credential Dumping',
                 'tactic': 'Credential Access',
                 'description': 'Adversaries may dump credentials from the OS.',
-                'keywords': ['mimikatz', 'lsass', 'credential dump', 'password hash', 'ntds', 'sam']
+                'keywords': ['mimikatz', 'lsass', 'credential dump', 'password hash', 'ntds', 'sam database', 'sam hive', 'hklm\\sam']
             },
             'T1555': {
                 'name': 'Credentials from Password Stores',
@@ -203,7 +205,7 @@ class MITREMapper:
                 'name': 'Exfiltration Over Alternative Protocol',
                 'tactic': 'Exfiltration',
                 'description': 'Adversaries may use alternative protocols to exfiltrate data.',
-                'keywords': ['ftp upload', 'dns exfil', 'icmp tunnel', 'alternative protocol']
+                'keywords': ['ftp upload', 'dns exfil', 'dns exfiltration', 'icmp tunnel', 'alternative protocol']
             },
             'T1567': {
                 'name': 'Exfiltration Over Web Service',
@@ -217,7 +219,7 @@ class MITREMapper:
                 'name': 'Data Encrypted for Impact',
                 'tactic': 'Impact',
                 'description': 'Adversaries may encrypt data to disrupt operations (ransomware).',
-                'keywords': ['ransomware', 'encrypt', 'ransom', 'locked files', 'crypto']
+                'keywords': ['ransomware', 'encrypt', 'ransom', 'locked files']
             },
             'T1489': {
                 'name': 'Service Stop',
@@ -241,7 +243,6 @@ class MITREMapper:
         if not alert_text:
             return []
         
-        alert_lower = alert_text.lower()
         matches = []
         
         for technique_id, technique in self.techniques.items():
@@ -249,7 +250,7 @@ class MITREMapper:
             matched_keywords = []
             
             for keyword in technique['keywords']:
-                if keyword.lower() in alert_lower:
+                if contains_keyword(alert_text, keyword):
                     score += 1
                     matched_keywords.append(keyword)
             

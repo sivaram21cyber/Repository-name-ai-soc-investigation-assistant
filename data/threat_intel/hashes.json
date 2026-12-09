@@ -4,32 +4,49 @@
     "hash_type": "md5",
     "reputation": "malicious",
     "threat_score": 100,
-    "threat_types": ["eicar", "test"],
-    "threat_context": "EICAR test file - used for AV testing",
+    "threat_types": [
+      "test_file"
+    ],
     "file_name": "eicar.com",
-    "source": "mock_threat_intel"
+    "threat_context": "EICAR anti-malware test file. Harmless, but every AV engine is designed to flag it.",
+    "source": "eicar.org"
   },
   "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f": {
     "ioc_type": "hash",
     "hash_type": "sha256",
     "reputation": "malicious",
-    "threat_score": 95,
-    "threat_types": ["ransomware", "lockbit"],
-    "threat_context": "LockBit ransomware payload",
-    "file_name": "lockbit.exe",
-    "source": "mock_threat_intel",
-    "first_seen": "2024-04-15"
+    "threat_score": 100,
+    "threat_types": [
+      "test_file"
+    ],
+    "file_name": "eicar.com",
+    "threat_context": "EICAR anti-malware test file (SHA256). Harmless, but every AV engine is designed to flag it.",
+    "source": "eicar.org"
   },
-  "e99a18c428cb38d5f260853678922e03": {
+  "93fd353e4a8b6bed3bc97c32c7e06948": {
     "ioc_type": "hash",
     "hash_type": "md5",
     "reputation": "malicious",
     "threat_score": 90,
-    "threat_types": ["trojan", "emotet"],
-    "threat_context": "Emotet banking trojan dropper",
+    "threat_types": [
+      "trojan",
+      "dropper"
+    ],
     "file_name": "invoice.doc",
-    "source": "mock_threat_intel",
-    "first_seen": "2024-07-01"
+    "threat_context": "Fictitious demo entry: simulated macro dropper (MD5 of a placeholder string)",
+    "source": "demo_data"
+  },
+  "5638158e1601cbee8715e10582a450a65a0ca61cb0376a1f6ae3b4b215eb689e": {
+    "ioc_type": "hash",
+    "hash_type": "sha256",
+    "reputation": "malicious",
+    "threat_score": 95,
+    "threat_types": [
+      "ransomware"
+    ],
+    "file_name": "update.exe",
+    "threat_context": "Fictitious demo entry: simulated ransomware payload (SHA256 of a placeholder string)",
+    "source": "demo_data"
   },
   "098f6bcd4621d373cade4e832627b4f6": {
     "ioc_type": "hash",
@@ -37,7 +54,7 @@
     "reputation": "clean",
     "threat_score": 0,
     "threat_types": [],
-    "threat_context": "Common test string hash - benign",
-    "source": "mock_threat_intel"
+    "threat_context": "MD5 of the string 'test'",
+    "source": "demo_data"
   }
 }
